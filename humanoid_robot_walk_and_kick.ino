@@ -4,21 +4,13 @@
 Servo lHip, lKnee, lAnkle;
 Servo rHip, rKnee, rAnkle;
 
-// ===== PINS (don't change) =====
+//PINS
 const int LH_PIN = 5, LK_PIN = 3,  LA_PIN = 11;
 const int RH_PIN = 10, RK_PIN = 6,  RA_PIN = 9;
 
-// ===== STANDING ANGLES (your calibrated pose) =====
+//STANDING ANGLES
 int lh = 90, lk = 180, la = 140;
 int rh = 40, rk = 20,  ra = 150;
-
-// ===== WALKING ANGLES - ADJUST THESE =====
-// Left Hip:  max_fwd=140  max_bwd=30   (standing=90)
-// Right Hip: max_fwd=90   max_bwd=20   (standing=50)
-// Left Knee:  bends toward 90  (standing=180)
-// Right Knee: bends toward 90  (standing=20)
-// Left Ankle:  standing=145 +-30
-// Right Ankle: standing=130 +-30
 
 int phase = 0;
 unsigned long lastStep = 0;
@@ -55,11 +47,10 @@ void printHelp() {
   Serial.println("----------------");
 }
 
-// ===== ONE STEP FORWARD (right then left) =====
-// Change the angle values below to adjust the gait
+//ONE STEP FORWARD (right then left)
 void stepForward() {
   
-  // --- Phase 1: right hip forward left leg supp ---
+  //Phase 1
   rAnkle.write(170); //1
   delay(800);
   lAnkle.write(130); //2
@@ -68,7 +59,7 @@ void stepForward() {
   delay(800);
   rAnkle.write(150); //4
   delay(800);
-  // --- Phase 2: Left leg forward, right leg pushes ---
+  //Phase 2
   rKnee.write(40);//1
   delay(800);
   lAnkle.write(140);//2
@@ -78,7 +69,7 @@ void stepForward() {
   lAnkle.write(150);//4
   delay(800);
 
-  // --- Phase 3: Right leg lifts, left leg supports ---
+  //Phase 3
   rAnkle.write(160);//1
   delay(800);
   rKnee.write(30);//2
@@ -88,7 +79,7 @@ void stepForward() {
   rAnkle.write(150);//4
   delay(800);
 
-  // --- Phase 4: Right leg forward, left leg pushes ---
+  //Phase 4
   lAnkle.write(140);//1
   delay(800);
   lHip.write(90);//2
@@ -98,7 +89,7 @@ void stepForward() {
   rHip.write(40);//4
   delay(800);
 
-  // Return to standing
+  //Return to standing
   allWrite();
 }
 void shoot(){
@@ -126,17 +117,17 @@ void setup() {
 }
 
 void loop() {
-  // Continuous walking mode
+  //Continuous walking mode
   if (walking) {
     for (int i = 0; i < 3; i++) {
       stepForward();
     }
     walking = false;
     delay(1000);
-    shoot(); // stop after 3 steps
+    shoot(); //stop after 3 steps
   }
 
-  // Serial commands
+  //Serial commands
   if (!Serial.available()) return;
 
   String cmd = Serial.readStringUntil('\n');
