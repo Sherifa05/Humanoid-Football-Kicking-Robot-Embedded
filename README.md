@@ -355,21 +355,23 @@ python robot.py --camera 1
 #### 2-DOF Planar Leg Kinematics
 
 **Forward Kinematics (FK):**
+
 Given: θ1 (hip), θ2 (knee)
 Find: (x, y) foot position
-
+```
 x = L1·cos(θ1) + L2·cos(θ1 + θ2)
 y = L1·sin(θ1) + L2·sin(θ1 + θ2)
-
+```
 **Inverse Kinematics (IK):**
+
 Given: (x, y) foot target
 Find: θ1 (hip), θ2 (knee)
-
+```
 d² = x² + y²
 cos(θ2) = (d² - L1² - L2²) / (2·L1·L2)
 θ2 = acos(cos(θ2))
 θ1 = atan2(y, x) - atan2(L2·sin(θ2), L1 + L2·cos(θ2))
-
+```
 
 **Parameters:**
 - L1 (Thigh): 7.0 cm
